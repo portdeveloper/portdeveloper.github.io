@@ -386,13 +386,56 @@ PAGE = """<!DOCTYPE html>
 
       {body}
     </article>
+
+{more_writing}
   </main>
 </body>
 </html>
 """
 
 
-def build_article(front: dict, body_md: str) -> tuple[str, str]:
+def _render_more_writing(current_idx: int, sorted_articles: list[dict]) -> str:
+    current = sorted_articles[current_idx]
+    picks: list[dict] = []
+    seen = {current["slug"]}
+
+    def add(item: dict) -> None:
+        if item["slug"] not in seen:
+            seen.add(item["slug"])
+            picks.append(item)
+
+    # Immediate chronological neighbors guarantee every article is reachable in a chain.
+    if current_idx > 0:
+        add(sorted_articles[current_idx - 1])
+    if current_idx + 1 < len(sorted_articles):
+        add(sorted_articles[current_idx + 1])
+
+    # Fill up to 4 links with same-section posts first, then newest posts.
+    for a in sorted_articles:
+        if len(picks) >= 4:
+            break
+        if a.get("section") == current.get("section"):
+            add(a)
+    for a in sorted_articles:
+        if len(picks) >= 4:
+            break
+        add(a)
+
+    items = "\n".join(
+        f'        <li><a href="{a["slug"]}.html">{_render_inline(a["title"])}</a> '
+        f'<span class="article-date">{_escape(a["date_display"])}</span></li>'
+        for a in picks
+    )
+    return f"""    <nav class="more-writing" aria-label="More writing">
+      <h2>More writing</h2>
+      <ul>
+{items}
+      </ul>
+      <p class="more-writing-all"><a href="../#writing">All writing</a> &middot; <a href="../feed.xml">RSS</a></p>
+    </nav>"""
+
+
+def build_article(front: dict, body_md: str, more_writing_html: str = "") -> tuple[str, str]:
     slug = front["slug"]
     title = front["title"]
     description = front["description"]
@@ -496,6 +539,7 @@ def build_article(front: dict, body_md: str) -> tuple[str, str]:
             if op else ""
         ),
         body=body_html,
+        more_writing=more_writing_html,
     )
     return slug, page
 
@@ -588,12 +632,15 @@ def _rfc822_gmt(iso: str) -> str:
 
 def main() -> int:
     OUT.mkdir(exist_ok=True)
-    articles: list[dict] = []
+    parsed: list[tuple[dict, str]] = []
     for md_path in sorted(SRC.glob("*.md")):
-        front, body = parse_md(md_path)
-        slug, page = build_article(front, body)
+        parsed.append(parse_md(md_path))
+    parsed.sort(key=lambda pair: pair[0]["published_at"], reverse=True)
+    articles = [front for front, _ in parsed]
+    for idx, (front, body) in enumerate(parsed):
+        more_writing = _render_more_writing(idx, articles)
+        slug, page = build_article(front, body, more_writing)
         (OUT / f"{slug}.html").write_text(page, encoding="utf-8")
-        articles.append(front)
         print(f"  built articles/{slug}.html")
     write_feed(articles)
     write_sitemap(articles)
