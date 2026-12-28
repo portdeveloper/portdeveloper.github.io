@@ -1,0 +1,46 @@
+# port
+
+> Personal site of port (also known as portdeveloper and @port_dev): Developer Relations Engineer at Monad, merc at BuidlGuidl, builder of open-source developer tools, and writer on AI coding workflows.
+
+I build and contribute to developer tools, maintain the Monad docs, organize Monad Blitz hackathons across Turkey, and write about practical AI coding workflows and EVM infrastructure.
+
+## Site
+
+- [Home](https://portdeveloper.github.io/): About, full projects list, writing, and events
+- [RSS Feed](https://portdeveloper.github.io/feed.xml): Atom/RSS feed for all published articles
+
+## Writing
+
+- [What makes Monad different](https://portdeveloper.github.io/articles/what-makes-monad-different.html): What is actually different underneath the same Solidity on Monad, what it lets you build, and what bites on day one.
+- [Why Monad is the best chain for your first dapp](https://portdeveloper.github.io/articles/why-monad-is-the-best-chain-for-your-first-dapp.html): Why Monad keeps EVM tools familiar while giving beginners a fast feedback loop.
+- [one VPN per browser](https://portdeveloper.github.io/articles/one-vpn-per-browser.html): Building perbrowser, a userspace WireGuard tunnel and locked-down Chromium profile per browser on macOS with no root or kernel extensions.
+- [the best local model to run on your laptop for $0](https://portdeveloper.github.io/articles/best-local-model-on-your-laptop.html): Wiring up Qwen 3.6 27B with llama.cpp on a 36 GB MacBook and measuring the stack that actually works.
+- [rent geniuses, own workhorses](https://portdeveloper.github.io/articles/rent-geniuses-own-workhorses.html): Why the answer to running AI locally is splitting cloud reasoning from local workhorses, backed by shouldirunthis.xyz.
+- [I asked Fable 5 to build a dex. Here's how it went.](https://portdeveloper.github.io/articles/i-asked-fable-5-to-build-a-dex.html): Full-stack Monad AMM benchmark using Anthropic's Fable 5 from contract to browser verification.
+- [I asked Gemma 4 12B to create a dapp. Make no mistakes.](https://portdeveloper.github.io/articles/i-asked-gemma-4-12b-to-create-a-dapp.html): Testing how usable a free local 12B model actually is for full-stack dapp work on Monad.
+- [How to find ideas worth building](https://portdeveloper.github.io/articles/how-a-button-i-built-for-one-docs-site-ended-up-on-twenty.html): Solving your own problems and how docusaurus-plugin-copy-page-button ended up on 28+ major docs sites.
+- [Simple just works: how i built puddleswap](https://portdeveloper.github.io/articles/simple-just-works-how-i-built-puddleswap.html): Catching over-engineered AI-agent code while building a testnet swap on Monad.
+- [You are prompting GPT 5.5 wrong.](https://portdeveloper.github.io/articles/you-are-prompting-gpt-5-5-wrong.html): Short guide to prompting GPT 5.5 in Codex by describing outcomes, cutting preamble, and verifying work.
+- [so... how to create a skill that works?](https://portdeveloper.github.io/articles/how-to-create-a-skill-that-works.html): Creating agent skill files by finding model failures, patching knowledge gaps, and benchmarking the result.
+- [Skills don't work the way we think they do](https://portdeveloper.github.io/articles/skills-dont-work-the-way-we-think-they-do.html): Notes on the SkillBench paper and what it says about curated skills, self-generated skills, and agent performance.
+- [You don't know how to vibe-code](https://portdeveloper.github.io/articles/you-dont-know-how-to-vibe-code.html): A practical methodology for using AI coding agents without losing control of the codebase.
+
+## Selected Projects
+
+- [docusaurus-plugin-copy-page-button](https://github.com/portdeveloper/docusaurus-plugin-copy-page-button): Docusaurus plugin adding a copy-page-as-markdown and open-in-AI button, used on 28+ docs sites.
+- [mipland.com](https://mipland.com/): Interactive visual explainers for Monad Improvement Proposals.
+- [clear-signing-helper](https://portdeveloper.github.io/clear-signing-helper/): Agent skill to go from a deployed contract to an ERC-7730 clear-signing registry submission.
+- [llms-txt-check](https://github.com/portdeveloper/llms-txt-check): Validates a site's llms.txt against what the deployed site actually serves.
+- [llms.txt scoreboard](https://portdeveloper.github.io/llms-txt-scoreboard/): Weekly automated llms.txt health scan of major documentation sites.
+- [blitz.devnads.com](https://blitz.devnads.com/): Monad-native hackathon platform powering Monad Blitz events.
+- [MOST](https://most.devnads.com/): Monad Open Source Track rewarding consistent open-source contributors with growing AI credits.
+- [address.vision](https://address.vision/): Quick overview of any Ethereum address (ENS, balances, NFTs, and activity).
+- [perbrowser](https://github.com/portdeveloper/perbrowser): Isolated WireGuard exit per browser on macOS.
+- [gulltoppr](https://github.com/portdeveloper/gulltoppr): Lets AI agents read, simulate, and prepare transactions for any EVM contract, even unverified ones.
+- [shouldirunthis.xyz](https://shouldirunthis.xyz/): Calculator for whether a local AI rig beats cloud subscriptions and APIs.
+
+## Profiles
+
+- [GitHub](https://github.com/portdeveloper): Open-source repositories and developer tools
+- [X / Twitter](https://x.com/port_dev): Posts, threads, and articles
+- [Telegram](https://t.me/portdev): Direct contact
