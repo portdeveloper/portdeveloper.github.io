@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><style>text{fill:%23496f99}@media(prefers-color-scheme:dark){text{fill:%238ebce9}}</style><text x='16' y='24' font-size='26' font-weight='bold' text-anchor='middle' font-family='Georgia,serif'>p</text></svg>">
+  <meta name="description" content="I built agent-ablate and ran 276 isolated git worktree trials across Zod, Vitest, Better Auth, Svelte, and the MCP TypeScript SDK. 79% of real AGENTS.md sections were dead weight or actively harmful.">
+  <link rel="canonical" href="https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="port">
+  <meta property="og:title" content="most of your AGENTS.md is dead weight">
+  <meta property="og:description" content="I built agent-ablate and ran 276 isolated git worktree trials across Zod, Vitest, Better Auth, Svelte, and the MCP TypeScript SDK. 79% of real AGENTS.md sections were dead weight or actively harmful.">
+  <meta property="og:url" content="https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://portdeveloper.github.io/assets/articles/most-of-your-agents-md-is-dead-weight/cover.png">
+  <meta property="og:image:width" content="2560">
+  <meta property="og:image:height" content="1280">
+  <meta property="og:image:alt" content="most of your AGENTS.md is dead weight article cover">
+  <meta property="article:author" content="https://portdeveloper.github.io/">
+  <meta property="article:section" content="Claude skills">
+  <meta property="article:tag" content="AGENTS.md">
+  <meta property="article:tag" content="Claude Code">
+  <meta property="article:tag" content="Codex">
+  <meta property="article:tag" content="agent-ablate">
+  <meta property="article:published_time" content="2026-12-30T17:00:00Z">
+  <meta property="article:modified_time" content="2026-12-30T17:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="most of your AGENTS.md is dead weight">
+  <meta name="twitter:description" content="I built agent-ablate and ran 276 isolated git worktree trials across Zod, Vitest, Better Auth, Svelte, and the MCP TypeScript SDK. 79% of real AGENTS.md sections were dead weight or actively harmful.">
+  <meta name="twitter:image" content="https://portdeveloper.github.io/assets/articles/most-of-your-agents-md-is-dead-weight/cover.png">
+  <meta name="twitter:image:alt" content="most of your AGENTS.md is dead weight article cover">
+  <meta name="twitter:creator" content="@port_dev">
+  <title>most of your AGENTS.md is dead weight - port</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/rss+xml" title="port - writing" href="https://portdeveloper.github.io/feed.xml">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "most of your AGENTS.md is dead weight",
+      "description": "I built agent-ablate and ran 276 isolated git worktree trials across Zod, Vitest, Better Auth, Svelte, and the MCP TypeScript SDK. 79% of real AGENTS.md sections were dead weight or actively harmful.",
+      "image": "https://portdeveloper.github.io/assets/articles/most-of-your-agents-md-is-dead-weight/cover.png",
+      "url": "https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html",
+      "datePublished": "2026-12-30T17:00:00Z",
+      "dateModified": "2026-12-30T17:00:00Z",
+      "inLanguage": "en",
+      "keywords": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "SKILL.md",
+        "agent-ablate",
+        "Claude Code",
+        "OpenAI Codex",
+        "ablation",
+        "AI coding evals"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "port",
+        "alternateName": [
+          "portdeveloper",
+          "port_dev"
+        ],
+        "url": "https://portdeveloper.github.io/",
+        "sameAs": [
+          "https://github.com/portdeveloper",
+          "https://twitter.com/port_dev",
+          "https://x.com/port_dev"
+        ],
+        "jobTitle": "Developer Relations Engineer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Monad",
+          "url": "https://www.monad.xyz/"
+        }
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "port",
+        "url": "https://portdeveloper.github.io/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "port",
+        "url": "https://portdeveloper.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://portdeveloper.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://portdeveloper.github.io/#writing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "most of your AGENTS.md is dead weight",
+          "item": "https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html"
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="article-page">
+  <main>
+    <header class="site-header">
+      <a class="site-title" href="../">port</a>
+      <nav>
+        <a href="../#about">About</a> &middot;
+        <a href="../#projects">Projects</a> &middot;
+        <a href="../#writing">Writing</a> &middot;
+        <a href="../#events">Events and talks</a>
+      </nav>
+    </header>
+    <hr>
+
+    <article class="article">
+      <h1>most of your AGENTS.md is dead weight</h1>
+      <p class="article-meta">December 30, 2026</p>
+
+      <figure>
+        <img src="../assets/articles/most-of-your-agents-md-is-dead-weight/cover.png" width="2560" height="1280" decoding="async" fetchpriority="high" alt="79% of real AGENTS.md sections are dead weight or harmful across 276 isolated git worktree trials">
+      </figure>
+
+      <p>Back in February I wrote two posts about agent skills. One was my notes on the SkillBench paper, and the second was the loop I use to write skill files: let the model fail, take notes on the failure, patch the gap, then re-run to verify.</p>
+
+      <blockquote>
+        <p>Related: <a href="skills-dont-work-the-way-we-think-they-do.html">Skills don&rsquo;t work the way we think they do</a> and <a href="how-to-create-a-skill-that-works.html">so... how to create a skill that works?</a></p>
+      </blockquote>
+
+      <p>I kept telling people to benchmark their <code>AGENTS.md</code> and <code>SKILL.md</code> files instead of guessing, until I noticed I was still testing mine by hand in throwaway chats. So I built <a href="https://github.com/portdeveloper/agent-ablate">agent-ablate</a>. It replays real bug-fix PRs in isolated <code>git worktree</code>s against Claude Code and OpenAI Codex (with existing repo instructions stripped out for a true zero-instruction baseline), and it can drop one <code>##</code> section at a time to show which parts actually carry weight.</p>
+
+      <p>Before cutting <code>v0.1</code>, I pointed it at 5 TypeScript repos along the <code>AGENTS.md</code> size curve (from a 1.3 KB <code>CLAUDE.md</code> up to a 22.0 KB <code>AGENTS.md</code>) plus a 12-task Modern Stack benchmark, 276 isolated trials in total. Across 25 real merged PRs, the repos&rsquo; own instruction files gave Codex zero pass-rate lift and dropped Claude Code by 4 percentage points. When I ablated all 33 real <code>##</code> sections one by one, 26 of them (79%) came back as dead weight or harmful.</p>
+
+      <h2>25 real PRs, zero pass-rate lift</h2>
+
+      <p>I wanted real bug fixes from repos people actually use, so I picked 5 recent December 2026 merged bug-fix PRs from each of 5 TypeScript projects: <code>modelcontextprotocol/typescript-sdk</code> (1.3 KB <code>CLAUDE.md</code>), <code>sveltejs/svelte</code> (4.4 KB <code>AGENTS.md</code>), <code>better-auth/better-auth</code> (6.5 KB), <code>vitest-dev/vitest</code> (19.1 KB), and <code>colinhacks/zod</code> (22.0 KB). Every task checks out the pre-PR parent commit and lets the agent fix the bug. After the run finishes, the verifier injects the PR&rsquo;s actual regression test via <code>git show</code> to grade the patch. Every task failed on the parent commit and passed on the merged commit before any agent touched it.</p>
+
+      <p>Each trial runs in a detached <code>git worktree</code> with existing <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.claude/skills</code>, and <code>.agents/skills</code> deleted before the run starts. Claude Code runs with <code>--setting-sources project --strict-mcp-config --no-session-persistence</code>, and Codex runs with <code>--ephemeral --ignore-user-config --ignore-rules --sandbox workspace-write</code>. That way your own <code>~/.claude</code> rules or personal skills can&rsquo;t sneak into the baseline.</p>
+
+      <p>I almost published bogus numbers on <code>mcp-typescript-sdk</code> before catching a bug in my own harness. If you symlink <code>node_modules</code> into a worktree, single-package repos work fine, but in a <code>pnpm</code> monorepo the relative <code>workspace:*</code> links resolve back into the main checkout instead of the worktree. Once every worktree ran its own offline <code>pnpm install</code>, the <code>mcp-typescript-sdk</code> baseline jumped from 2/5 to 4/5 on both agents. Good reminder to check your own eval setup before dunking on someone else&rsquo;s docs 😭.</p>
+
+      <figure>
+        <img src="../assets/articles/most-of-your-agents-md-is-dead-weight/chart-ab-tokens.svg" width="1080" height="540" loading="lazy" decoding="async" alt="Real AGENTS.md impact on token usage across 5 OSS repos for Claude Code versus OpenAI Codex">
+        <figcaption>token delta against a zero-instruction baseline across 25 real December 2026 bug-fix PRs</figcaption>
+      </figure>
+
+      <p>Across all 25 PRs per agent, Claude Code went from 23/25 on baseline to 22/25 with the repo&rsquo;s instruction file (-4.0pp) and got slower on 4 of the 5 repos. Codex stayed at 20/25 either way, while its token usage swung from -52.8% on Zod to +150.5% on Better Auth.</p>
+
+      <p>File size had almost nothing to do with the token tax. Better Auth&rsquo;s <code>AGENTS.md</code> is 6.5 KB, under a third the size of Zod&rsquo;s 22.0 KB file, yet on Codex it burned +150.5% more tokens and ran 2.2x slower (170.2s vs 78.6s). On Claude Code it hit the 240-second timeout on 4 out of 5 tasks, compared to 1 out of 5 on baseline, and wall time jumped +57.0% (cost +49.1%). (Timed-out trials that report 0 tokens get excluded from token averages, which is why Claude&rsquo;s Better Auth bar looks negative on tokens while its wall time and bill both spiked.)</p>
+
+      <p>The same file also regularly helped one agent while hurting the other. Zod&rsquo;s 22.0 KB <code>AGENTS.md</code> cut Codex tokens in half (-52.8%) and shaved 45.7% off wall time, while Claude Code burned +27.6% more tokens on the exact same file. The 1.3 KB <code>CLAUDE.md</code> in <code>modelcontextprotocol/typescript-sdk</code> saved Codex 19.0% tokens, while Claude Code dropped from 4/5 to 3/5 and burned +33.6% more tokens (+53.2% wall time). If you only test your instruction file in one agent, you have no idea what it is doing to the other one.</p>
+
+      <h2>Deleting one section at a time</h2>
+
+      <p>An A/B run tells you whether the whole file helped or hurt, which still leaves you staring at 400 lines of markdown wondering which paragraph did the damage. So <code>agent-ablate ablate</code> splits an <code>AGENTS.md</code> on its <code>##</code> headings (or iterates over each skill folder under <code>skills/</code>) and runs the suite with one unit removed per arm. Then it scores each variant against the full file and tags it <code>ESSENTIAL</code>, <code>HELPFUL</code>, <code>DEAD WEIGHT</code>, or <code>HARMFUL</code>.</p>
+
+      <figure>
+        <img src="../assets/articles/most-of-your-agents-md-is-dead-weight/terminal-ablate-demo.svg" width="960" height="365" loading="lazy" decoding="async" alt="agent-ablate terminal output on sveltejs/svelte showing all four verdicts">
+        <figcaption>sveltejs/svelte hit all four verdicts in a single 4.4 KB file</figcaption>
+      </figure>
+
+      <p>I ran leave-one-out ablation on Codex across all 4 multi-section <code>AGENTS.md</code> files, 33 real <code>##</code> sections and 80 worktree trials total.</p>
+
+      <figure>
+        <img src="../assets/articles/most-of-your-agents-md-is-dead-weight/chart-ablation-verdicts.svg" width="1080" height="510" loading="lazy" decoding="async" alt="Leave-One-Out ablation verdicts across 33 real H2 sections in 4 OSS repositories">
+        <figcaption>only 7 of 33 real sections helped; the other 26 were dead weight or harmful</figcaption>
+      </figure>
+
+      <p>Only 7 of the 33 sections helped (1 essential, 6 helpful). The other 26 were dead weight (22) or harmful (4):</p>
+
+      <ul>
+        <li><code>sveltejs/svelte</code> (4.4 KB, 5 sections) hit all four verdicts in one file. Without <code>Quick Reference</code>, pass rate fell from 2/3 to 1/3 (-33.3pp, <code>ESSENTIAL</code>). Without <code>Brevity</code>, Codex burned +41.5% more tokens (<code>HELPFUL</code>). Deleting <code>Tests</code> actually made runs cheaper and faster (-28.8% tokens, -35.5% wall time, <code>HARMFUL</code>), while <code>Security Policy</code> and <code>Pull requests</code> did nothing.</li>
+        <li><code>better-auth/better-auth</code> (6.5 KB, 6 sections) explained the 2.5x Codex slowdown immediately. One bullet inside <code>Important Development Notes</code> told the agent to make sure <code>pnpm typecheck</code> passes across the entire 52-package workspace before finishing. Deleting that single section cleared the timeout. Codex tokens fell 60.0% (914.8k to 366.3k) and wall time dropped from 238.0s to 69.5s (3.4x faster) at the same 100% pass rate. (My timeout-safety guard refuses to tag an arm <code>HARMFUL</code> when the control run itself timed out, so Better Auth shows up gray on the chart even though the 3.4x speedup is the biggest single-section win in the whole study.)</li>
+        <li><code>vitest-dev/vitest</code> (19.1 KB, 14 sections) had 13 of 14 sections come back dead weight or harmful. The only section that earned its context tokens was the 16-line <code>Setup and Development</code> command block (+40.2% tokens when removed). Deleting <code>Testing</code> or <code>Dependencies and Tools</code> cut tokens by roughly a third.</li>
+        <li><code>colinhacks/zod</code> (22.0 KB, 8 sections) showed why Codex did so well on it: <code>Development Commands</code> (+82% tokens and 2.1x wall time when removed) and <code>Rules</code> (+33% tokens) drove the savings, while all 4 PR-workflow and policy sections were dead weight.</li>
+      </ul>
+
+      <p>The pattern across all 33 sections was blunt: <strong>short build/test commands and brevity rules pay for their always-on tokens, while global check mandates and PR policies tax every run.</strong></p>
+
+      <h2>When instructions actually lift pass rate</h2>
+
+      <p>Mature TypeScript repos are full of patterns frontier models already know, or can figure out in two tool calls by reading neighboring files. That is why the real-world PRs mostly moved token counts and runtime, with zero pass-rate lift.</p>
+
+      <p>Things look different when you hit day-one breaking APIs, the moldy-knowledge failure mode I wrote about in February. On the 12-task Modern Stack suite bundled in the repo (Zod v4, Tailwind CSS v4, Drizzle ORM, Next.js 16, 96 trials total), Codex failed a Zod v4 <code>.overwrite()</code> task on baseline (10/12). Both <code>AGENTS.md</code> and lazy <code>SKILL.md</code> files bumped Codex to 11/12 (+8.3pp) while spending fewer tokens, and both Claude Code and Codex triggered the right skill 12 out of 12 times.</p>
+
+      <p>On that Modern Stack <code>AGENTS.md</code>, ablation tagged <code>## Zod v4</code> as <code>ESSENTIAL</code> (-25.0pp when removed) and flagged <code>## General Code Style</code> as <code>DEAD WEIGHT</code>. Cutting <code>General Code Style</code> saved 14.7% tokens at the same 100% pass rate.</p>
+
+      <p>One caveat: the real-world suites ran <code>trials=1</code> per task so 276 live trials would finish in a day and not eat my whole API budget. Single-task deltas have run-to-run noise in them. I would ignore a 4% token wiggle on one repo, and pay attention to the huge structural signals like a 3.4x latency jump from one repo-wide typecheck rule or a file flipping sign between Claude Code and Codex. Multi-trial median and IQR reporting is next on my list.</p>
+
+      <h2>Run it on your own repo</h2>
+
+      <p>If you maintain an <code>AGENTS.md</code> or a folder of <code>SKILL.md</code> files, you can test them against your own repo&rsquo;s recent bug fixes (needs Node 22+ and either <code>claude</code> or <code>codex</code> authenticated locally):</p>
+
+      <pre><code class="language-bash"># 1. Scaffold a PR-replay suite from your recent bug-fix commits
+npx agent-ablate init --from-commits 5
+
+# 2. A/B test your AGENTS.md against a zero-instruction baseline
+npx agent-ablate run agent-ablate.yaml --agent claude,codex --agents-md ./AGENTS.md
+
+# 3. Ablate one ## section (or skill dir) at a time
+npx agent-ablate ablate agent-ablate.yaml --target ./AGENTS.md --agent codex</code></pre>
+
+      <p>Every run writes <code>report.md</code>, <code>report.json</code>, a <code>holes.md</code> failure digest, and the agent-only <code>git.diff</code> for every failed trial (excluding injected instruction files) so you can patch real failure modes directly.</p>
+
+      <p>If you take one edit from all 276 trials: keep scoped build/test commands and short brevity rules in <code>AGENTS.md</code>, and move PR templates, issue triage, security policies, and long testing guides into on-demand <code>SKILL.md</code> files. Then measure both agents before you merge the diff.</p>
+
+      <p>The tool is MIT on <a href="https://github.com/portdeveloper/agent-ablate">GitHub</a> and published on <a href="https://www.npmjs.com/package/agent-ablate">npm</a>. All 5 real-world suites and raw reports are committed under <a href="https://github.com/portdeveloper/agent-ablate/tree/main/benchmarks">benchmarks/</a>.</p>
+
+      <p>Questions?</p>
+    </article>
+
+    <nav class="more-writing" aria-label="More writing">
+      <h2>More writing</h2>
+      <ul>
+        <li><a href="what-makes-monad-different.html">What makes Monad different</a> <span class="article-date">September 21, 2026</span></li>
+        <li><a href="how-to-create-a-skill-that-works.html">so... how to create a skill that works?</a> <span class="article-date">February 23, 2026</span></li>
+        <li><a href="skills-dont-work-the-way-we-think-they-do.html">Skills don&rsquo;t work the way we think they do</a> <span class="article-date">February 20, 2026</span></li>
+        <li><a href="why-monad-is-the-best-chain-for-your-first-dapp.html">Why Monad is the best chain for your first dapp</a> <span class="article-date">September 14, 2026</span></li>
+      </ul>
+      <p class="more-writing-all"><a href="../#writing">All writing</a> &middot; <a href="../feed.xml">RSS</a></p>
+    </nav>
+  </main>
+</body>
+</html>

@@ -11,6 +11,7 @@ I build and contribute to developer tools, maintain the Monad docs, organize Mon
 
 ## Writing
 
+- [most of your AGENTS.md is dead weight](https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html): Replaying 25 real merged PRs and ablating 33 AGENTS.md sections across 5 TypeScript repos with agent-ablate (276 isolated git worktree trials).
 - [What makes Monad different](https://portdeveloper.github.io/articles/what-makes-monad-different.html): What is actually different underneath the same Solidity on Monad, what it lets you build, and what bites on day one.
 - [Why Monad is the best chain for your first dapp](https://portdeveloper.github.io/articles/why-monad-is-the-best-chain-for-your-first-dapp.html): Why Monad keeps EVM tools familiar while giving beginners a fast feedback loop.
 - [one VPN per browser](https://portdeveloper.github.io/articles/one-vpn-per-browser.html): Building perbrowser, a userspace WireGuard tunnel and locked-down Chromium profile per browser on macOS with no root or kernel extensions.
@@ -27,6 +28,7 @@ I build and contribute to developer tools, maintain the Monad docs, organize Mon
 
 ## Selected Projects
 
+- [agent-ablate](https://github.com/portdeveloper/agent-ablate): Deterministic A/B and Leave-One-Out ablation eval CLI for AGENTS.md and SKILL.md across Claude Code and Codex.
 - [docusaurus-plugin-copy-page-button](https://github.com/portdeveloper/docusaurus-plugin-copy-page-button): Docusaurus plugin adding a copy-page-as-markdown and open-in-AI button, used on 28+ docs sites.
 - [mipland.com](https://mipland.com/): Interactive visual explainers for Monad Improvement Proposals.
 - [clear-signing-helper](https://portdeveloper.github.io/clear-signing-helper/): Agent skill to go from a deployed contract to an ERC-7730 clear-signing registry submission.

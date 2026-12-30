@@ -5,8 +5,15 @@
     <link>https://portdeveloper.github.io/</link>
     <description>Articles by port about developer tools, AI coding workflows, and Monad development.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Sep 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 17:00:00 GMT</lastBuildDate>
     <atom:link href="https://portdeveloper.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>most of your AGENTS.md is dead weight</title>
+      <link>https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html</link>
+      <guid isPermaLink="true">https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html</guid>
+      <pubDate>Wed, 30 Dec 2026 17:00:00 GMT</pubDate>
+      <description>I built agent-ablate and ran 276 isolated git worktree trials across Zod, Vitest, Better Auth, Svelte, and the MCP TypeScript SDK. 79% of real AGENTS.md sections were dead weight or actively harmful.</description>
+    </item>
     <item>
       <title>What makes Monad different</title>
       <link>https://portdeveloper.github.io/articles/what-makes-monad-different.html</link>

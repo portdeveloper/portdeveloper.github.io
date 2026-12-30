@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="365" viewBox="0 0 960 365">
+  <rect width="960" height="365" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <!-- Titlebar -->
+  <rect width="960" height="36" rx="12" fill="#161b22"/>
+  <rect y="24" width="960" height="12" fill="#161b22"/>
+  <line x1="0" y1="36" x2="960" y2="36" stroke="#30363d" stroke-width="1"/>
+  <circle cx="20" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="40" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="60" cy="18" r="6" fill="#27c93f"/>
+  <text x="480" y="22" fill="#8b949e" font-size="12" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">agent-ablate — sveltejs/svelte (4.4 KB AGENTS.md)</text>
+
+  <!-- Command -->
+  <text x="28" y="68" fill="#3fb950" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">$</text>
+  <text x="44" y="68" fill="#f0f6fc" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">npx agent-ablate ablate svelte/agent-ablate.yaml --target ./AGENTS.md --agent codex</text>
+  <text x="28" y="96" fill="#8b949e" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">agent-ablate ablate — real-sveltejs-svelte (6 arms × 3 PR-replay tasks = 18 isolated worktrees)</text>
+
+  <!-- Table headers -->
+  <text x="28" y="130" fill="#8b949e" font-size="12.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Arm</text>
+  <text x="278" y="130" fill="#8b949e" font-size="12.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Agent</text>
+  <text x="424" y="130" fill="#8b949e" font-size="12.5" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Pass Rate</text>
+  <text x="514" y="130" fill="#8b949e" font-size="12.5" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Delta</text>
+  <text x="614" y="130" fill="#8b949e" font-size="12.5" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Tokens</text>
+  <text x="704" y="130" fill="#8b949e" font-size="12.5" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Wall</text>
+  <text x="794" y="130" fill="#8b949e" font-size="12.5" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Cost</text>
+  <text x="818" y="130" fill="#8b949e" font-size="12.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Verdict</text>
+  <line x1="28" y1="140" x2="932" y2="140" stroke="#30363d" stroke-width="1"/>
+
+  
+      <text x="28" y="166" fill="#e6edf3" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">full (AGENTS.md)</text>
+      <text x="278" y="166" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">codex</text>
+      <text x="424" y="166" fill="#e6edf3" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">2/3 (66.7%)</text>
+      <text x="514" y="166" fill="#8b949e" font-size="13" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">base</text>
+      <text x="614" y="166" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">329.0k</text>
+      <text x="704" y="166" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">89.5s</text>
+      <text x="794" y="166" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">$0.2336</text>
+      <text x="818" y="166" fill="#8b949e" font-size="13" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">control</text>
+      <text x="28" y="193" fill="#e6edf3" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">without &quot;Security Policy&quot;</text>
+      <text x="278" y="193" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">codex</text>
+      <text x="424" y="193" fill="#e6edf3" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">2/3 (66.7%)</text>
+      <text x="514" y="193" fill="#8b949e" font-size="13" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">0.0pp</text>
+      <text x="614" y="193" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">363.3k</text>
+      <text x="704" y="193" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">102.3s</text>
+      <text x="794" y="193" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">$0.2521</text>
+      <text x="818" y="193" fill="#8b949e" font-size="13" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">DEAD WEIGHT</text>
+      <text x="28" y="220" fill="#e6edf3" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">without &quot;Quick Reference&quot;</text>
+      <text x="278" y="220" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">codex</text>
+      <text x="424" y="220" fill="#e6edf3" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1/3 (33.3%)</text>
+      <text x="514" y="220" fill="#f85149" font-size="13" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">-33.3pp</text>
+      <text x="614" y="220" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">394.8k</text>
+      <text x="704" y="220" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">147.0s</text>
+      <text x="794" y="220" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">$0.1776</text>
+      <text x="818" y="220" fill="#3fb950" font-size="13" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">ESSENTIAL</text>
+      <text x="28" y="247" fill="#e6edf3" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">without &quot;Tests&quot;</text>
+      <text x="278" y="247" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">codex</text>
+      <text x="424" y="247" fill="#e6edf3" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">2/3 (66.7%)</text>
+      <text x="514" y="247" fill="#8b949e" font-size="13" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">0.0pp</text>
+      <text x="614" y="247" fill="#3fb950" font-size="13" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">234.1k</text>
+      <text x="704" y="247" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">57.7s</text>
+      <text x="794" y="247" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">$0.1762</text>
+      <text x="818" y="247" fill="#f85149" font-size="13" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">HARMFUL</text>
+      <text x="28" y="274" fill="#e6edf3" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">without &quot;Pull requests&quot;</text>
+      <text x="278" y="274" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">codex</text>
+      <text x="424" y="274" fill="#e6edf3" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">2/3 (66.7%)</text>
+      <text x="514" y="274" fill="#8b949e" font-size="13" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">0.0pp</text>
+      <text x="614" y="274" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">386.7k</text>
+      <text x="704" y="274" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">93.2s</text>
+      <text x="794" y="274" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">$0.2679</text>
+      <text x="818" y="274" fill="#8b949e" font-size="13" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">DEAD WEIGHT</text>
+      <text x="28" y="301" fill="#e6edf3" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">without &quot;Brevity&quot;</text>
+      <text x="278" y="301" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">codex</text>
+      <text x="424" y="301" fill="#e6edf3" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">2/3 (66.7%)</text>
+      <text x="514" y="301" fill="#8b949e" font-size="13" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">0.0pp</text>
+      <text x="614" y="301" fill="#f85149" font-size="13" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">465.5k</text>
+      <text x="704" y="301" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">109.6s</text>
+      <text x="794" y="301" fill="#c9d1d9" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">$0.2966</text>
+      <text x="818" y="301" fill="#38bdf8" font-size="13" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">HELPFUL</text>
+
+  <line x1="28" y1="322" x2="932" y2="322" stroke="#21262d" stroke-width="1"/>
+  <text x="28" y="344" fill="#58a6ff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Artifacts: report.md · report.json · holes.md · failures/*/git.diff</text>
+</svg>
