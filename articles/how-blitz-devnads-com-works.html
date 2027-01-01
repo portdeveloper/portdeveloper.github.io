@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><style>text{fill:%23496f99}@media(prefers-color-scheme:dark){text{fill:%238ebce9}}</style><text x='16' y='24' font-size='26' font-weight='bold' text-anchor='middle' font-family='Georgia,serif'>p</text></svg>">
+  <meta name="description" content="blitz.devnads.com started as sso-faucet in August 2025 and has since run 76 Monad Blitz hackathons across 40+ cities (2,072 projects, 1,391 builders). Here is how the faucet state machine, Postgres SKIP LOCKED email queue, Mux webhooks, and Mojo federation actually work.">
+  <link rel="canonical" href="https://portdeveloper.github.io/articles/how-blitz-devnads-com-works.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="port">
+  <meta property="og:title" content="How blitz.devnads.com works">
+  <meta property="og:description" content="blitz.devnads.com started as sso-faucet in August 2025 and has since run 76 Monad Blitz hackathons across 40+ cities (2,072 projects, 1,391 builders). Here is how the faucet state machine, Postgres SKIP LOCKED email queue, Mux webhooks, and Mojo federation actually work.">
+  <meta property="og:url" content="https://portdeveloper.github.io/articles/how-blitz-devnads-com-works.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://portdeveloper.github.io/assets/articles/how-blitz-devnads-com-works/cover.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta property="og:image:alt" content="How blitz.devnads.com works architecture cover">
+  <meta property="article:author" content="https://portdeveloper.github.io/">
+  <meta property="article:section" content="Developer tools">
+  <meta property="article:tag" content="Blitz">
+  <meta property="article:tag" content="Postgres">
+  <meta property="article:tag" content="Next.js">
+  <meta property="article:tag" content="Monad">
+  <meta property="article:published_time" content="2027-01-01T20:55:00Z">
+  <meta property="article:modified_time" content="2027-01-01T20:55:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How blitz.devnads.com works">
+  <meta name="twitter:description" content="blitz.devnads.com started as sso-faucet in August 2025 and has since run 76 Monad Blitz hackathons across 40+ cities (2,072 projects, 1,391 builders). Here is how the faucet state machine, Postgres SKIP LOCKED email queue, Mux webhooks, and Mojo federation actually work.">
+  <meta name="twitter:image" content="https://portdeveloper.github.io/assets/articles/how-blitz-devnads-com-works/cover.svg">
+  <meta name="twitter:image:alt" content="How blitz.devnads.com works architecture cover">
+  <meta name="twitter:creator" content="@port_dev">
+  <title>How blitz.devnads.com works - port</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/rss+xml" title="port - writing" href="https://portdeveloper.github.io/feed.xml">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How blitz.devnads.com works",
+      "description": "blitz.devnads.com started as sso-faucet in August 2025 and has since run 76 Monad Blitz hackathons across 40+ cities (2,072 projects, 1,391 builders). Here is how the faucet state machine, Postgres SKIP LOCKED email queue, Mux webhooks, and Mojo federation actually work.",
+      "image": "https://portdeveloper.github.io/assets/articles/how-blitz-devnads-com-works/cover.svg",
+      "url": "https://portdeveloper.github.io/articles/how-blitz-devnads-com-works.html",
+      "datePublished": "2027-01-01T20:55:00Z",
+      "dateModified": "2027-01-01T20:55:00Z",
+      "inLanguage": "en",
+      "keywords": [
+        "blitz.devnads.com",
+        "Monad Blitz",
+        "hackathon platform",
+        "Postgres FOR UPDATE SKIP LOCKED",
+        "faucet idempotency",
+        "Mux webhooks",
+        "Neon Postgres",
+        "Drizzle ORM"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "port",
+        "alternateName": [
+          "portdeveloper",
+          "port_dev"
+        ],
+        "url": "https://portdeveloper.github.io/",
+        "sameAs": [
+          "https://github.com/portdeveloper",
+          "https://twitter.com/port_dev",
+          "https://x.com/port_dev"
+        ],
+        "jobTitle": "Developer Relations Engineer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Monad",
+          "url": "https://www.monad.xyz/"
+        }
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "port",
+        "url": "https://portdeveloper.github.io/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "port",
+        "url": "https://portdeveloper.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://portdeveloper.github.io/articles/how-blitz-devnads-com-works.html"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://portdeveloper.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://portdeveloper.github.io/#writing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How blitz.devnads.com works",
+          "item": "https://portdeveloper.github.io/articles/how-blitz-devnads-com-works.html"
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="article-page">
+  <main>
+    <header class="site-header">
+      <a class="site-title" href="../">port</a>
+      <nav>
+        <a href="../#about">About</a> &middot;
+        <a href="../#projects">Projects</a> &middot;
+        <a href="../#writing">Writing</a> &middot;
+        <a href="../#events">Events and talks</a>
+      </nav>
+    </header>
+    <hr>
+
+    <article class="article">
+      <h1>How blitz.devnads.com works</h1>
+      <p class="article-meta">January 1, 2027</p>
+
+      <figure>
+        <img src="../assets/articles/how-blitz-devnads-com-works/cover.svg" width="1200" height="480" decoding="async" fetchpriority="high" alt="Architecture diagram of blitz.devnads.com">
+        <figcaption>76 events across 40+ cities running on one Next.js and Neon Postgres codebase</figcaption>
+      </figure>
+
+      <p><a href="https://blitz.devnads.com/">blitz.devnads.com</a> is the web app used to run Monad Blitz hackathons. It started in August 2025 as a small testnet faucet (line 2 of <code>package.json</code> still says <code>"name": "sso-faucet"</code>) so people sitting in a hackathon room could sign in and claim testnet tokens instead of pasting wallet addresses into Telegram.</p>
+
+      <p>Since then it grew into the full event app: registration, teams, token claims, project submissions, pitch videos, voting, judging, email blasts and cross-platform event listings. As of January 2027 it has run 76 events across more than 40 cities (San Francisco, New York, London, Paris, Berlin, Amsterdam, Lisbon, Belgrade, Istanbul, Ankara, Seoul, Singapore, Kuala Lumpur, Jakarta, Bangalore, Mumbai, New Delhi, Lagos, Abuja, Sao Paulo, Buenos Aires, Mexico City, Medellin and others), with 1,391 unique participants, 2,072 submitted projects and 59,295 testnet tokens sent out.</p>
+
+      <p>The repo is private, so from the outside it just looks like an event directory. Inside it is a Next.js and TypeScript app on Vercel backed by Neon Postgres (28 tables, 43 SQL migrations, Drizzle ORM), Resend, Mux and 93 API routes. Most of that code is standard web app plumbing, so here are the four parts that actually got interesting once real rooms of people started hitting the site at the same time.</p>
+
+      <h2>Why hackathon traffic is annoying</h2>
+
+      <p>Most web apps get traffic spread out over a day. A one-day hackathon sends almost all of its requests in synchronized bursts: everyone registers during check-in, everyone clicks Claim on the faucet at the same minute, teams upload pitch videos five minutes before the cutoff, and everyone votes at once. Meanwhile organizers are changing schedules live, switching who is presenting on the projector, or resetting stuck claims.</p>
+
+      <p>If there is a race condition anywhere, a room of 80 people will hit it pretty quickly.</p>
+
+      <h2>1. The faucet: avoiding double-payouts on RPC timeouts</h2>
+
+      <p>When 60 people claim testnet tokens in the same ten seconds, two things happen regularly: concurrent requests read the same account nonce and get rejected by the RPC (<code>nonce too low</code>, <code>already known</code>), or a request broadcasts a valid transaction and then times out waiting for a receipt while the transaction is still sitting in the mempool.</p>
+
+      <p>If you release the user&rsquo;s claim reservation whenever waiting for a receipt times out, the user clicks Claim again, the first transaction mines fifteen seconds later, and you paid them twice. If you never retry on RPC errors, people just get stuck.</p>
+
+      <p>So the payout logic (<code>src/lib/faucet-send.ts</code>) is pulled out behind two small interfaces (<code>FaucetChain</code> and <code>ReservationHooks</code>) with no DB or <code>viem</code> imports, which makes it easy to unit-test every timing bug with fakes. The rule is straightforward: only release a claim reservation if you can prove the payout did <em>not</em> happen and will not happen.</p>
+
+      <p>Each attempt does four things:</p>
+
+      <ol>
+        <li>Calls <code>hold()</code> right before sending to refresh the reservation. If the row aged out and got swept while waiting, it bails without touching the chain.</li>
+        <li>Persists the transaction hash on the reservation (<code>recordHash(hash)</code>) <em>before</em> waiting for confirmation.</li>
+        <li>On a nonce error or retry with an existing <code>priorHash</code>, reads the confirmed nonce and re-checks <code>getReceiptStatus(priorHash)</code> <em>before</em> sending anything new. If the earlier transaction confirmed in the meantime, it just adopts that hash and returns success.</li>
+        <li>If the outcome is still unclear, throws <code>PayoutPendingError</code> and leaves the reservation locked so a later check can adopt it instead of sending a second payout.</li>
+      </ol>
+
+      <h2>2. Bulk email blasts from serverless functions</h2>
+
+      <p>Once we had dozens of past events, organizers wanted to email previous attendees with open tracking and per-brand unsubscribes. Blitz runs on Vercel, where functions cap at 300 seconds (<code>maxDuration = 300</code>), and Resend&rsquo;s batch API takes 100 emails per call. If a run dies halfway through, you cannot drop the rest of the list and you cannot email the first half twice.</p>
+
+      <p>Instead of adding Redis or a separate worker box, the queue lives in Postgres (<code>src/lib/global-blast-drain.ts</code>). A cron hits the drain route with a 250-second budget so it always finishes before Vercel kills it, claiming 100 pending rows at a time:</p>
+
+      <pre><code class="language-sql">UPDATE global_blast_recipients
+SET status = 'sending', attempts = attempts + 1, claimed_at = now()
+WHERE id IN (
+  SELECT id FROM global_blast_recipients
+  WHERE blast_id = $1 AND status = 'pending'
+  ORDER BY id
+  LIMIT 100
+  FOR UPDATE SKIP LOCKED
+)
+RETURNING id, email</code></pre>
+
+      <p><code>FOR UPDATE SKIP LOCKED</code> means overlapping cron ticks never grab the same recipients. At the start of each run, rows stuck in <code>sending</code> for more than 10 minutes (from a crashed run) get reset to <code>pending</code>. If every single email in a 100-row chunk fails, the worker treats it as a Resend rate limit or outage rather than 100 bad addresses, puts the chunk back to <code>pending</code>, and stops so the next tick retries. If the 250-second budget runs out mid-blast, the next cron tick picks up where it left off.</p>
+
+      <h2>3. Pitch videos, upload locks and shared webhooks</h2>
+
+      <p>Teams upload pitch videos directly to Mux in chunks (<code>upchunk</code>), and Mux calls <code>/api/webhooks/mux</code> as assets move from <code>uploading</code> to <code>processing</code> to <code>ready</code>.</p>
+
+      <p>Two small edge cases came up here. First, Mux sends events for an environment to a single webhook URL, so preview deploys and local dev uploads fire <code>video.asset.ready</code> at production. If prod treats unknown asset IDs as orphans and deletes them, it deletes whoever is testing a preview branch. Now unknown asset IDs are logged and ignored (an orphan costs cents), and prod only deletes an asset when a known project row has already moved on to a newer <code>videoAssetId</code>.</p>
+
+      <p>Second, once presentation mode starts or voting opens, teams should not be able to swap the video or image queued for the projector. That lock (<code>src/lib/upload-lock.ts</code>) reads fresh event fields from Postgres rather than a cached copy, since an organizer may click Start ten seconds before a team tries a last-minute upload.</p>
+
+      <pre><code class="language-ts">export function presentationLockReason(
+  event: { presentationStartedAt: string | null; votingStartTime: string | null },
+  nowMs: number,
+  noun: "videos" | "project images"
+): string | null {
+  if (event.presentationStartedAt) {
+    return `The presentation has started, so ${noun} are locked.`
+  }
+  if (event.votingStartTime &amp;&amp; new Date(event.votingStartTime).getTime() &lt;= nowMs) {
+    return `Voting has opened, so ${noun} are locked.`
+  }
+  return null
+}</code></pre>
+
+      <p>Around that same schema sit Luma webhook sync, team invites, quadratic and capital voting, judge rubrics with private and shared notes, moderator claim resets with audit logs, and an admin endpoint that uses Claude to turn rough event text into a schedule.</p>
+
+      <h2>4. Federating with Mojo</h2>
+
+      <p>Monad has two separate hackathon apps with separate databases: Blitz and Mojo (<code>mojo.devnads.com</code>). To show Mojo events and projects on Blitz without merging codebases or sharing database credentials, Blitz pulls Mojo&rsquo;s API server-side (<code>src/lib/federation.ts</code>) under three rules:</p>
+
+      <ol>
+        <li>Fail open on any error, timeout or bad JSON, returning an empty list so peer issues never break Blitz&rsquo;s homepage or <code>/showcase</code>.</li>
+        <li>Fetch light event summaries (<code>details=false</code>) on the homepage and only pull nested projects (<code>details=true</code>, cached 60s) on <code>/showcase</code>.</li>
+        <li>Treat all peer data as untrusted: validate fields, cap counts (50 events, 100 projects), allow only <code>http(s)</code> URLs, render peer Markdown as plain text only (no XSS), and strip participant emails so peer PII never reaches the browser.</li>
+      </ol>
+
+      <h2>Keeping deploys safe</h2>
+
+      <p>Schema changes go through 43 forward-only SQL migrations tracked in <code>public.applied_sql_migrations</code>, tested on throwaway Neon branches seeded with mock events (<code>pnpm seed</code>) before touching prod. Every PR runs unit tests and 19 real Playwright E2E specs (no mocks) against the Vercel preview deployment before merging. There is also <code>/api/health</code> and a <code>rollback.yml</code> workflow to flip prod back to the previous good deployment if something breaks during an event.</p>
+
+      <h2>What is still imperfect</h2>
+
+      <p>A few obvious tradeoffs remain:</p>
+
+      <ol>
+        <li>Rate limiting (<code>src/lib/rate-limit.ts</code>) uses an in-memory <code>Map</code>, so across multiple Vercel instances it is best-effort per instance rather than globally shared.</li>
+        <li>Keeping everything in one Next.js monolith on Vercel makes maintenance easy for one person, at the cost of designing background work around serverless time limits.</li>
+        <li>Federation polls Mojo with 60-second caching instead of push webhooks, so updates take up to a minute to show up.</li>
+      </ol>
+
+      <p>Not bad for something whose <code>package.json</code> still thinks it is <code>sso-faucet</code>.</p>
+
+      <p>Questions?</p>
+    </article>
+
+    <nav class="more-writing" aria-label="More writing">
+      <h2>More writing</h2>
+      <ul>
+        <li><a href="most-of-your-agents-md-is-dead-weight.html">most of your AGENTS.md is dead weight</a> <span class="article-date">December 30, 2026</span></li>
+        <li><a href="one-vpn-per-browser.html">one VPN per browser</a> <span class="article-date">August 9, 2026</span></li>
+        <li><a href="i-asked-fable-5-to-build-a-dex.html">I asked Fable 5 to build a dex. Here&rsquo;s how it went.</a> <span class="article-date">June 11, 2026</span></li>
+        <li><a href="i-asked-gemma-4-12b-to-create-a-dapp.html">I asked Gemma 4 12B to create a dapp. Make no mistakes.</a> <span class="article-date">June 5, 2026</span></li>
+      </ul>
+      <p class="more-writing-all"><a href="../#writing">All writing</a> &middot; <a href="../feed.xml">RSS</a></p>
+    </nav>
+  </main>
+</body>
+</html>

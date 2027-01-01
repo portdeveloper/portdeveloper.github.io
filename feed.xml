@@ -5,8 +5,15 @@
     <link>https://portdeveloper.github.io/</link>
     <description>Articles by port about developer tools, AI coding workflows, and Monad development.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 20:55:00 GMT</lastBuildDate>
     <atom:link href="https://portdeveloper.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How blitz.devnads.com works</title>
+      <link>https://portdeveloper.github.io/articles/how-blitz-devnads-com-works.html</link>
+      <guid isPermaLink="true">https://portdeveloper.github.io/articles/how-blitz-devnads-com-works.html</guid>
+      <pubDate>Fri, 01 Jan 2027 20:55:00 GMT</pubDate>
+      <description>blitz.devnads.com started as sso-faucet in August 2025 and has since run 76 Monad Blitz hackathons across 40+ cities (2,072 projects, 1,391 builders). Here is how the faucet state machine, Postgres SKIP LOCKED email queue, Mux webhooks, and Mojo federation actually work.</description>
+    </item>
     <item>
       <title>most of your AGENTS.md is dead weight</title>
       <link>https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html</link>
