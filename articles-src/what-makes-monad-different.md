@@ -21,6 +21,7 @@ cover:
   src: "assets/articles/what-makes-monad-different/cover.svg"
   alt: "What makes Monad different"
   og_alt: "What makes Monad different, for devs who already ship on an EVM chain"
+devto_id: 5434797
 ---
 
 I keep getting the following question from people on every Blitz I do: "What makes Monad different?"  and I want to answer it in this article. 

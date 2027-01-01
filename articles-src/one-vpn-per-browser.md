@@ -22,6 +22,7 @@ cover:
   src: "assets/articles/one-vpn-per-browser/cover.svg"
   alt: "diagram: Mail, Terminal and Tailscale go straight out to your ISP while one Brave window is routed through a socks5 proxy on 127.0.0.1:1080 to a Sweden exit"
   og_alt: "one VPN per browser article cover"
+devto_id: 5434801
 ---
 
 ![one VPN per browser](assets/articles/one-vpn-per-browser/cover.svg "one browser out through Sweden, everything else straight out")

@@ -24,6 +24,7 @@ cover:
   src: "assets/articles/how-blitz-devnads-com-works/cover.svg"
   alt: "Architecture diagram of blitz.devnads.com showing 76 events, 1,391 builders, 2,072 projects, and 59,295 tokens flowing through Next.js and Neon Postgres to faucet-send.ts, a SKIP LOCKED blast queue, Mux and Luma webhooks, and Mojo HTTP federation"
   og_alt: "How blitz.devnads.com works architecture cover"
+devto_id: 5434696
 ---
 
 ![Architecture diagram of blitz.devnads.com](assets/articles/how-blitz-devnads-com-works/cover.svg "76 events across 40+ cities running on one Next.js and Neon Postgres codebase")

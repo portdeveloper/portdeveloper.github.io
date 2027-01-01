@@ -21,6 +21,7 @@ cover:
   src: "assets/articles/rent-geniuses-own-workhorses/cover.png"
   alt: "rent geniuses, own workhorses"
   og_alt: "rent geniuses, own workhorses"
+devto_id: 5434804
 ---
 
 ![rent geniuses, own workhorses](assets/articles/rent-geniuses-own-workhorses/cover.png "the line from the talk that the whole thing hangs on")
