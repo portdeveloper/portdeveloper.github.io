@@ -18,6 +18,7 @@ keywords:
   - over-engineering
 cover:
   src: assets/articles/simple-just-works-how-i-built-puddleswap/cover.svg
+  og_src: assets/articles/simple-just-works-how-i-built-puddleswap/cover-og.png
   alt: "Cover image for Simple just works: how i built puddleswap"
   og_alt: "puddleswap article cover"
 originally_published:
