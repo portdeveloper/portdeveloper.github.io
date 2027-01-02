@@ -18,9 +18,9 @@ keywords:
   - MonadBFT
   - Monad finality
 cover:
-  src: "assets/articles/what-makes-monad-different/cover.svg"
-  alt: "What makes Monad different"
-  og_alt: "What makes Monad different, for devs who already ship on an EVM chain"
+  src: "assets/articles/what-makes-monad-different/cover.png"
+  alt: "Measured gas cost differences on Monad vs. Ethereum baseline for 1 MB memory allocation, MIP-3 scratchpad, and MIP-8 repeated warm page writes"
+  og_alt: "Measured gas cost differences on Monad vs. Ethereum baseline"
 devto_id: 5434797
 ---
 
@@ -78,6 +78,8 @@ On Ethereum the launch gets expensive. I remember paying 1ETH for an NFT mint ba
 On Monad the demand clears without leaving the EVM, mainly because there is a lot more room. The chain does 500M gas per second (150M per block, every 300ms) where Ethereum does 2.5M. A single transaction can spend 30M gas, which is an entire Ethereum block. A transfer is about 0.0021 MON, a swap about 0.02 MON. The base fee rises slowly and falls fast.
 
 Consumer apps are also the ones that run out of room in the contract. On Monad contracts can be 128 KB instead of 24 KB, so the diamond proxy you built to fit under EIP-170 is optional now. Memory is priced linearly up to 8 MB. A 1 MB allocation is about 16k gas on Monad and about 2.2M on Ethereum. I measured one of these for [mipland](https://mipland.com/mip-3): a storage scratchpad rewritten to use memory instead went from 2,420,884 gas to 57,003 on mainnet, and the transaction hash is on the site if you want to check.
+
+![Measured gas cost differences on Monad vs. Ethereum baseline](assets/articles/what-makes-monad-different/cover.png "measured gas cost differences on Monad vs. Ethereum / pre-MIP baselines (log scale)")
 
 ## A market moves before everyone can react
 

@@ -181,6 +181,8 @@ tools and measuring (prefill runs at ~170-184 tok/s on the M4 Max):
 - `--tools=read,write,edit,search,find,bash,lsp,todo`: 11,178 tokens, ~62 s, ~38k left
 - `--tools=read,write,edit,search,find,bash` + `--no-skills --no-extensions`: 9,019 tokens, ~50 s, ~40k left
 
+![System prompt tokens and cold prefill wait across three omp tool profiles on an M4 Max](assets/articles/best-local-model-on-your-laptop/omp-prompt-cut.png "cutting unused omp tools drops the system prompt by 58% and cold first-turn wait from ~130s to ~50s")
+
 That last row is a 58% cut. The speed is nice, but I mostly did it for the
 model's sake. A Q4 27B only has so much attention to spend, and by default it
 spends a chunk of it on schemas for a debugger and a TTS voice it will never

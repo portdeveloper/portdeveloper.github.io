@@ -54,6 +54,8 @@ There's a reason the calculator keeps telling you to subscribe: right now the la
 
 The real number was nowhere near $2,000: a maxed-out Claude Max plan came out around $8,000 of API-priced tokens, and ChatGPT's top tier landed near $14,000. For a heavy user the subscription runs something like 40 to 70 times cheaper than paying the API rate for the same work.
 
+![Monthly subscription cost vs. maxed-out API-priced coding token value](assets/articles/rent-geniuses-own-workhorses/subscription-subsidy.png "subscription price vs. SemiAnalysis measured maxed-out coding token value (June 2026)")
+
 So when shouldirunthis tells you to subscribe, that's the math talking, and the math only works because someone else is eating the bill. Subsidies get repriced once the people writing the checks want their margins back, and when the rent goes up some of those home rigs start to pencil out.
 
 None of this touches the workhorse half. The narrow job on my dead 1050 won't care what a Claude plan costs next year, because it was never renting anything to begin with.
