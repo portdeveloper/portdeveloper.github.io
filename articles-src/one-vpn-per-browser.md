@@ -1,6 +1,6 @@
 ---
 title: "one VPN per browser"
-description: "Mullvad on meant a captcha on every website. Mullvad off meant no Discord. I wanted exactly one browser on the VPN and the rest of the Mac untouched, so I built perbrowser: a userspace WireGuard tunnel and a locked-down Chromium profile per browser, with no root and no kernel extensions."
+description: "How I built perbrowser to route one Chromium browser through a userspace WireGuard SOCKS5 tunnel on macOS without root, kernel extensions, or full-Mac VPNs."
 slug: "one-vpn-per-browser"
 published_at: "2026-08-09T12:00:00Z"
 modified_at: "2026-08-09T12:00:00Z"
@@ -20,6 +20,7 @@ keywords:
   - vpn per browser
 cover:
   src: "assets/articles/one-vpn-per-browser/cover.svg"
+  og_src: "assets/articles/one-vpn-per-browser/cover-og.png"
   alt: "diagram: Mail, Terminal and Tailscale go straight out to your ISP while one Brave window is routed through a socks5 proxy on 127.0.0.1:1080 to a Sweden exit"
   og_alt: "one VPN per browser article cover"
 devto_id: 5434801

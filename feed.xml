@@ -12,21 +12,21 @@
       <link>https://portdeveloper.github.io/articles/how-blitz-devnads-com-works.html</link>
       <guid isPermaLink="true">https://portdeveloper.github.io/articles/how-blitz-devnads-com-works.html</guid>
       <pubDate>Fri, 01 Jan 2027 20:55:00 GMT</pubDate>
-      <description>blitz.devnads.com started as sso-faucet in August 2025 and has since run 76 Monad Blitz hackathons across 40+ cities (2,072 projects, 1,391 builders). Here is how the faucet state machine, Postgres SKIP LOCKED email queue, Mux webhooks, and Mojo federation actually work.</description>
+      <description>How blitz.devnads.com grew from sso-faucet to 76 Monad Blitz hackathons across 40+ cities: faucet idempotency, Postgres SKIP LOCKED queue, and Mux webhooks.</description>
     </item>
     <item>
       <title>most of your AGENTS.md is dead weight</title>
       <link>https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html</link>
       <guid isPermaLink="true">https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html</guid>
       <pubDate>Wed, 30 Dec 2026 17:00:00 GMT</pubDate>
-      <description>I built agent-ablate and ran 276 isolated git worktree trials across Zod, Vitest, Better Auth, Svelte, and the MCP TypeScript SDK. 79% of real AGENTS.md sections were dead weight or actively harmful.</description>
+      <description>I built agent-ablate and ran 276 git worktree trials across 5 TypeScript repos. 79% of real AGENTS.md sections were dead weight or actively harmful.</description>
     </item>
     <item>
       <title>What makes Monad different</title>
       <link>https://portdeveloper.github.io/articles/what-makes-monad-different.html</link>
       <guid isPermaLink="true">https://portdeveloper.github.io/articles/what-makes-monad-different.html</guid>
       <pubDate>Mon, 21 Sep 2026 12:00:00 GMT</pubDate>
-      <description>You already ship on Base or Arbitrum and someone told you to try Monad. Here is what is actually different underneath the same Solidity, what it lets you build, and what will bite you on day one.</description>
+      <description>What changes under the same Solidity on Monad: parallel execution, MonadDb, 600ms finality, MIP-8 gas pricing, and four things that bite on day one.</description>
     </item>
     <item>
       <title>Why Monad is the best chain for your first dapp</title>
@@ -40,35 +40,35 @@
       <link>https://portdeveloper.github.io/articles/one-vpn-per-browser.html</link>
       <guid isPermaLink="true">https://portdeveloper.github.io/articles/one-vpn-per-browser.html</guid>
       <pubDate>Sun, 09 Aug 2026 12:00:00 GMT</pubDate>
-      <description>Mullvad on meant a captcha on every website. Mullvad off meant no Discord. I wanted exactly one browser on the VPN and the rest of the Mac untouched, so I built perbrowser: a userspace WireGuard tunnel and a locked-down Chromium profile per browser, with no root and no kernel extensions.</description>
+      <description>How I built perbrowser to route one Chromium browser through a userspace WireGuard SOCKS5 tunnel on macOS without root, kernel extensions, or full-Mac VPNs.</description>
     </item>
     <item>
       <title>the best local model to run on your laptop for $0</title>
       <link>https://portdeveloper.github.io/articles/best-local-model-on-your-laptop.html</link>
       <guid isPermaLink="true">https://portdeveloper.github.io/articles/best-local-model-on-your-laptop.html</guid>
       <pubDate>Sun, 02 Aug 2026 12:00:00 GMT</pubDate>
-      <description>Every model above Qwen 3.6 27B on LiveBench's open-weights leaderboard needs at least 90 GB of RAM before it generates a token. On a 36 GB MacBook the whole debate collapses to one row. I wired that row up with llama.cpp and omp, measured everything (21.6k-token system prompts, slot-hopping cache bugs, 16 tok/s), and wrote down the stack that actually works.</description>
+      <description>Running Qwen 3.6 27B locally on a 36 GB MacBook with llama.cpp and omp: exact flags, 58% smaller system prompts, and measured 16-17 tok/s performance.</description>
     </item>
     <item>
       <title>rent geniuses, own workhorses</title>
       <link>https://portdeveloper.github.io/articles/rent-geniuses-own-workhorses.html</link>
       <guid isPermaLink="true">https://portdeveloper.github.io/articles/rent-geniuses-own-workhorses.html</guid>
       <pubDate>Thu, 25 Jun 2026 12:00:00 GMT</pubDate>
-      <description>I run AI two opposite ways inside one app: Whisper transcription on a dead GTX 1050 laptop, and Claude in the cloud for the judgment calls. That split is the whole answer to 'should I run AI locally?'. You rent geniuses and you own workhorses, and I built a calculator (shouldirunthis.xyz) that proves owning the genius isn't worth it.</description>
+      <description>When to run AI locally vs. rent cloud models: Whisper on an old GTX 1050, Claude for reasoning, and break-even math from shouldirunthis.xyz.</description>
     </item>
     <item>
       <title>I asked Fable 5 to build a dex. Here's how it went.</title>
       <link>https://portdeveloper.github.io/articles/i-asked-fable-5-to-build-a-dex.html</link>
       <guid isPermaLink="true">https://portdeveloper.github.io/articles/i-asked-fable-5-to-build-a-dex.html</guid>
       <pubDate>Thu, 11 Jun 2026 12:00:00 GMT</pubDate>
-      <description>I gave Anthropic's Fable 5 the same test I gave a local Gemma 4 12B: build a dapp for Monad, full stack, and I keep score. It wrote the AMM from scratch, debugged its own tests, drove a browser to verify the swap, and the only thing it needed from me was 5 testnet MON.</description>
+      <description>Testing Anthropic Fable 5 on a full-stack Monad AMM benchmark: writing Solidity contracts, Foundry tests, a swap UI, and verifying transactions live.</description>
     </item>
     <item>
       <title>I asked Gemma 4 12B to create a dapp. Make no mistakes.</title>
       <link>https://portdeveloper.github.io/articles/i-asked-gemma-4-12b-to-create-a-dapp.html</link>
       <guid isPermaLink="true">https://portdeveloper.github.io/articles/i-asked-gemma-4-12b-to-create-a-dapp.html</guid>
       <pubDate>Fri, 05 Jun 2026 12:00:00 GMT</pubDate>
-      <description>I had a free local Gemma 4 12B build a dapp on Monad, and kept every prompt. It wrote a safe contract, hallucinated a whole frontend, and found zero of its own bugs. Here's how usable a 12B actually is for fullstack work.</description>
+      <description>Testing whether a free local Gemma 4 12B model can build and deploy a Solidity + Foundry dapp on Monad, what broke along the way, and what fixed it.</description>
     </item>
     <item>
       <title>How to find ideas worth building</title>

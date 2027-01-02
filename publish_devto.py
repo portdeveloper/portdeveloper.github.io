@@ -72,7 +72,8 @@ def prepare_body(body_md: str) -> str:
 def build_payload(front: dict, body_md: str, publish: bool) -> dict:
     slug = front["slug"]
     canonical = f"{SITE_URL}/articles/{slug}.html"
-    cover_url = f"{SITE_URL}/{front['cover']['src']}"
+    cover_src = front["cover"].get("og_src") or front["cover"]["src"]
+    cover_url = f"{SITE_URL}/{cover_src}"
 
     raw_tags = front.get("devto_tags") or front["tags"]
     tags = [normalize_tag(t) for t in raw_tags]

@@ -1,6 +1,6 @@
 ---
 title: "rent geniuses, own workhorses"
-description: "I run AI two opposite ways inside one app: Whisper transcription on a dead GTX 1050 laptop, and Claude in the cloud for the judgment calls. That split is the whole answer to 'should I run AI locally?'. You rent geniuses and you own workhorses, and I built a calculator (shouldirunthis.xyz) that proves owning the genius isn't worth it."
+description: "When to run AI locally vs. rent cloud models: Whisper on an old GTX 1050, Claude for reasoning, and break-even math from shouldirunthis.xyz."
 slug: "rent-geniuses-own-workhorses"
 published_at: "2026-06-25T12:00:00Z"
 modified_at: "2026-06-25T12:00:00Z"

@@ -1,6 +1,6 @@
 ---
 title: "most of your AGENTS.md is dead weight"
-description: "I built agent-ablate and ran 276 isolated git worktree trials across Zod, Vitest, Better Auth, Svelte, and the MCP TypeScript SDK. 79% of real AGENTS.md sections were dead weight or actively harmful."
+description: "I built agent-ablate and ran 276 git worktree trials across 5 TypeScript repos. 79% of real AGENTS.md sections were dead weight or actively harmful."
 slug: "most-of-your-agents-md-is-dead-weight"
 published_at: "2026-12-30T17:00:00Z"
 modified_at: "2026-12-30T17:00:00Z"

@@ -445,9 +445,10 @@ def build_article(front: dict, body_md: str, more_writing_html: str = "") -> tup
     cover = front["cover"]
     op = front.get("originally_published")
 
-    cover_path = REPO / cover["src"]
+    cover_og_src = cover.get("og_src") or cover["src"]
+    cover_path = REPO / cover_og_src
     cw, ch = image_dims(cover_path)
-    cover_url = f"{SITE_URL}/{cover['src']}"
+    cover_url = f"{SITE_URL}/{cover_og_src}"
     canonical = f"{SITE_URL}/articles/{slug}.html"
 
     ld = {

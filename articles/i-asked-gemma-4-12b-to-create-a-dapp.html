@@ -6,17 +6,17 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><style>text{fill:%23496f99}@media(prefers-color-scheme:dark){text{fill:%238ebce9}}</style><text x='16' y='24' font-size='26' font-weight='bold' text-anchor='middle' font-family='Georgia,serif'>p</text></svg>">
-  <meta name="description" content="I had a free local Gemma 4 12B build a dapp on Monad, and kept every prompt. It wrote a safe contract, hallucinated a whole frontend, and found zero of its own bugs. Here's how usable a 12B actually is for fullstack work.">
+  <meta name="description" content="Testing whether a free local Gemma 4 12B model can build and deploy a Solidity + Foundry dapp on Monad, what broke along the way, and what fixed it.">
   <link rel="canonical" href="https://portdeveloper.github.io/articles/i-asked-gemma-4-12b-to-create-a-dapp.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="port">
   <meta property="og:title" content="I asked Gemma 4 12B to create a dapp. Make no mistakes.">
-  <meta property="og:description" content="I had a free local Gemma 4 12B build a dapp on Monad, and kept every prompt. It wrote a safe contract, hallucinated a whole frontend, and found zero of its own bugs. Here's how usable a 12B actually is for fullstack work.">
+  <meta property="og:description" content="Testing whether a free local Gemma 4 12B model can build and deploy a Solidity + Foundry dapp on Monad, what broke along the way, and what fixed it.">
   <meta property="og:url" content="https://portdeveloper.github.io/articles/i-asked-gemma-4-12b-to-create-a-dapp.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://portdeveloper.github.io/assets/articles/i-asked-gemma-4-12b-to-create-a-dapp/cover.png">
-  <meta property="og:image:width" content="1672">
-  <meta property="og:image:height" content="941">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta property="og:image:alt" content="Gemma 4 12B creates a dapp">
   <meta property="article:author" content="https://portdeveloper.github.io/">
   <meta property="article:section" content="Developer tools">
@@ -27,7 +27,7 @@
   <meta property="article:modified_time" content="2026-06-05T12:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="I asked Gemma 4 12B to create a dapp. Make no mistakes.">
-  <meta name="twitter:description" content="I had a free local Gemma 4 12B build a dapp on Monad, and kept every prompt. It wrote a safe contract, hallucinated a whole frontend, and found zero of its own bugs. Here's how usable a 12B actually is for fullstack work.">
+  <meta name="twitter:description" content="Testing whether a free local Gemma 4 12B model can build and deploy a Solidity + Foundry dapp on Monad, what broke along the way, and what fixed it.">
   <meta name="twitter:image" content="https://portdeveloper.github.io/assets/articles/i-asked-gemma-4-12b-to-create-a-dapp/cover.png">
   <meta name="twitter:image:alt" content="Gemma 4 12B creates a dapp">
   <meta name="twitter:creator" content="@port_dev">
@@ -39,7 +39,7 @@
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": "I asked Gemma 4 12B to create a dapp. Make no mistakes.",
-      "description": "I had a free local Gemma 4 12B build a dapp on Monad, and kept every prompt. It wrote a safe contract, hallucinated a whole frontend, and found zero of its own bugs. Here's how usable a 12B actually is for fullstack work.",
+      "description": "Testing whether a free local Gemma 4 12B model can build and deploy a Solidity + Foundry dapp on Monad, what broke along the way, and what fixed it.",
       "image": "https://portdeveloper.github.io/assets/articles/i-asked-gemma-4-12b-to-create-a-dapp/cover.png",
       "url": "https://portdeveloper.github.io/articles/i-asked-gemma-4-12b-to-create-a-dapp.html",
       "datePublished": "2026-06-05T12:00:00Z",
@@ -133,7 +133,7 @@
       <p class="article-meta">June 5, 2026 &middot; originally published on <a href="https://x.com/port_dev">X</a></p>
 
       <figure>
-        <img src="../assets/articles/i-asked-gemma-4-12b-to-create-a-dapp/cover.png" width="1672" height="941" decoding="async" fetchpriority="high" alt="Gemma 4 12B creates a dapp">
+        <img src="../assets/articles/i-asked-gemma-4-12b-to-create-a-dapp/cover.png" width="1200" height="675" decoding="async" fetchpriority="high" alt="Gemma 4 12B creates a dapp">
         <figcaption>the whole thing was written by a 12B running on a laptop</figcaption>
       </figure>
 
@@ -258,7 +258,7 @@ game.click{value: 0.001 ether}();   // reverts: player1 holds no ether</code></p
       <p>The repo has the code and every prompt I used: https://github.com/portdeveloper/gemma-last-clicker. The file that finally got it deploying to Monad cleanly is <code>MONAD_CONTEXT.md</code> in there.</p>
 
       <figure>
-        <img class="small-media" src="../assets/articles/i-asked-gemma-4-12b-to-create-a-dapp/wizard-meme.gif" width="740" height="476" loading="lazy" decoding="async" alt="wizard meme">
+        <video class="small-media" autoplay loop muted playsinline preload="metadata" width="640" height="412" src="../assets/articles/i-asked-gemma-4-12b-to-create-a-dapp/wizard-meme.mp4"></video>
         <figcaption>go do some magic</figcaption>
       </figure>
 

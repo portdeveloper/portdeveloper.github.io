@@ -1,6 +1,6 @@
 ---
 title: "the best local model to run on your laptop for $0"
-description: "Every model above Qwen 3.6 27B on LiveBench's open-weights leaderboard needs at least 90 GB of RAM before it generates a token. On a 36 GB MacBook the whole debate collapses to one row. I wired that row up with llama.cpp and omp, measured everything (21.6k-token system prompts, slot-hopping cache bugs, 16 tok/s), and wrote down the stack that actually works."
+description: "Running Qwen 3.6 27B locally on a 36 GB MacBook with llama.cpp and omp: exact flags, 58% smaller system prompts, and measured 16-17 tok/s performance."
 slug: "best-local-model-on-your-laptop"
 published_at: "2026-08-02T12:00:00Z"
 modified_at: "2026-08-02T15:45:00Z"

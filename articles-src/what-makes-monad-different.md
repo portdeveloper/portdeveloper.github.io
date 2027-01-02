@@ -1,6 +1,6 @@
 ---
 title: "What makes Monad different"
-description: "You already ship on Base or Arbitrum and someone told you to try Monad. Here is what is actually different underneath the same Solidity, what it lets you build, and what will bite you on day one."
+description: "What changes under the same Solidity on Monad: parallel execution, MonadDb, 600ms finality, MIP-8 gas pricing, and four things that bite on day one."
 slug: "what-makes-monad-different"
 published_at: "2026-09-21T12:00:00Z"
 modified_at: "2026-09-21T12:00:00Z"

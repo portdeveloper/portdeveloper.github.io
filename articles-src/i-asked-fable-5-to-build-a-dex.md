@@ -1,6 +1,6 @@
 ---
 title: "I asked Fable 5 to build a dex. Here's how it went."
-description: "I gave Anthropic's Fable 5 the same test I gave a local Gemma 4 12B: build a dapp for Monad, full stack, and I keep score. It wrote the AMM from scratch, debugged its own tests, drove a browser to verify the swap, and the only thing it needed from me was 5 testnet MON."
+description: "Testing Anthropic Fable 5 on a full-stack Monad AMM benchmark: writing Solidity contracts, Foundry tests, a swap UI, and verifying transactions live."
 slug: "i-asked-fable-5-to-build-a-dex"
 published_at: "2026-06-11T12:00:00Z"
 modified_at: "2026-06-11T12:00:00Z"

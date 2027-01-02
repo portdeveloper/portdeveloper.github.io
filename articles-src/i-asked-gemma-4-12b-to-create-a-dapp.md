@@ -1,6 +1,6 @@
 ---
 title: "I asked Gemma 4 12B to create a dapp. Make no mistakes."
-description: "I had a free local Gemma 4 12B build a dapp on Monad, and kept every prompt. It wrote a safe contract, hallucinated a whole frontend, and found zero of its own bugs. Here's how usable a 12B actually is for fullstack work."
+description: "Testing whether a free local Gemma 4 12B model can build and deploy a Solidity + Foundry dapp on Monad, what broke along the way, and what fixed it."
 slug: "i-asked-gemma-4-12b-to-create-a-dapp"
 published_at: "2026-06-05T12:00:00Z"
 modified_at: "2026-06-05T12:00:00Z"
@@ -155,6 +155,9 @@ So a 12B gets you a working first draft of a contract and a good-looking shell o
 
 The repo has the code and every prompt I used: https://github.com/portdeveloper/gemma-last-clicker. The file that finally got it deploying to Monad cleanly is `MONAD_CONTEXT.md` in there.
 
-![wizard meme](assets/articles/i-asked-gemma-4-12b-to-create-a-dapp/wizard-meme.gif "go do some magic")
+<figure>
+  <video class="small-media" autoplay loop muted playsinline preload="metadata" width="640" height="412" src="../assets/articles/i-asked-gemma-4-12b-to-create-a-dapp/wizard-meme.mp4"></video>
+  <figcaption>go do some magic</figcaption>
+</figure>
 
 Questions?

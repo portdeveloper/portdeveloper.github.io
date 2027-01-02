@@ -1,6 +1,6 @@
 ---
 title: "How blitz.devnads.com works"
-description: "blitz.devnads.com started as sso-faucet in August 2025 and has since run 76 Monad Blitz hackathons across 40+ cities (2,072 projects, 1,391 builders). Here is how the faucet state machine, Postgres SKIP LOCKED email queue, Mux webhooks, and Mojo federation actually work."
+description: "How blitz.devnads.com grew from sso-faucet to 76 Monad Blitz hackathons across 40+ cities: faucet idempotency, Postgres SKIP LOCKED queue, and Mux webhooks."
 slug: "how-blitz-devnads-com-works"
 published_at: "2027-01-01T20:55:00Z"
 modified_at: "2027-01-01T20:55:00Z"
