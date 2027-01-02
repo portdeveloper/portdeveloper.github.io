@@ -23,6 +23,7 @@ originally_published:
   platform: X
   url: "https://x.com/port_dev/status/2012066266429743362"
 devto_id: 3687668
+medium_url: "https://medium.com/@port_dev/you-dont-know-how-to-vibe-code-5ab38de3a406"
 ---
 
 ![Cover image for You don't know how to vibe-code](assets/articles/you-dont-know-how-to-vibe-code/cover.jpg)

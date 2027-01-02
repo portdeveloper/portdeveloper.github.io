@@ -21,6 +21,7 @@ cover:
   alt: "Why Monad is the best chain for your first dapp"
   og_alt: "Mr. Incredible smiling next to the title: Why Monad is the best chain for your first dapp"
 devto_id: 5434800
+medium_url: "https://medium.com/@port_dev/why-monad-is-the-best-chain-for-your-first-dapp-3e034997210f"
 ---
 
 ![Why Monad is the best chain for your first dapp](assets/articles/why-monad-is-the-best-chain-for-your-first-dapp/cover.png "yes i work there, no i am not biased, why do you ask")

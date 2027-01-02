@@ -1,0 +1,105 @@
+name: Cross-post to Dev.to
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "articles-src/*.md"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Optional article slug (without .md) to publish/update; leave blank to sync all modified files in HEAD"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crosspost-devto
+  cancel-in-progress: false
+
+jobs:
+  publish-devto:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install --quiet pyyaml
+
+      - name: Determine articles to publish
+        id: changed
+        shell: bash
+        run: |
+          if [ -n "${{ github.event.inputs.slug }}" ]; then
+            FILES="articles-src/${{ github.event.inputs.slug }}.md"
+          else
+            FILES=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'articles-src/*.md' | tr '\n' ' ')
+          fi
+          echo "files=$FILES" >> "$GITHUB_OUTPUT"
+          echo "Articles to sync: $FILES"
+
+      - name: Wait for GitHub Pages to serve updated articles
+        if: steps.changed.outputs.files != ''
+        run: |
+          python3 - <<'PY'
+          import time, urllib.request
+          from pathlib import Path
+          from build import SITE_URL, parse_md
+
+          files = "${{ steps.changed.outputs.files }}".split()
+          # Give GitHub Pages a moment to finish deploying
+          time.sleep(25)
+          for f in files:
+              p = Path(f)
+              if not p.exists():
+                  continue
+              front, _ = parse_md(p)
+              urls = [f"{SITE_URL}/articles/{front['slug']}.html"]
+              cover_src = (front.get("cover") or {}).get("src", "")
+              if cover_src and not cover_src.lower().endswith(".svg"):
+                  urls.append(f"{SITE_URL}/{cover_src}")
+              for url in urls:
+                  for attempt in range(12):
+                      try:
+                          req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "portdeveloper-ci/1.0"})
+                          with urllib.request.urlopen(req, timeout=10) as r:
+                              if r.status == 200:
+                                  print(f"OK {url}")
+                                  break
+                      except Exception:
+                          pass
+                      time.sleep(5)
+          PY
+
+      - name: Publish or update on Dev.to
+        if: steps.changed.outputs.files != ''
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: |
+          for f in ${{ steps.changed.outputs.files }}; do
+            if [ -f "$f" ]; then
+              echo "Syncing $f ..."
+              python3 publish_devto.py "$f" --publish
+              sleep 2
+            fi
+          done
+
+      - name: Commit newly recorded devto_id frontmatter
+        if: steps.changed.outputs.files != ''
+        run: |
+          if ! git diff --quiet articles-src/; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add articles-src/
+            git commit -m "Record devto_id frontmatter [skip ci]"
+            git push origin HEAD:main
+          fi

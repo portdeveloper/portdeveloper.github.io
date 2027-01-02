@@ -23,6 +23,7 @@ cover:
   alt: "Fable 5 builds a dex"
   og_alt: "Fable 5 builds a dex"
 devto_id: 3875212
+medium_url: "https://medium.com/@port_dev/i-asked-fable-5-to-build-a-dex-heres-how-it-went-d103499fb082"
 ---
 
 ![Fable 5 builds a dex](assets/articles/i-asked-fable-5-to-build-a-dex/cover.png "the dex it built, live on monad testnet")

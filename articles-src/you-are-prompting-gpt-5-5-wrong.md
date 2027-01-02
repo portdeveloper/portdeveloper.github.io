@@ -23,6 +23,7 @@ originally_published:
   platform: X
   url: "https://x.com/port_dev/status/2049855183631364241"
 devto_id: 3687667
+medium_url: "https://medium.com/@port_dev/you-are-prompting-gpt-5-5-wrong-4cd511c4887d"
 ---
 
 ![Cover image for You are prompting GPT 5.5 wrong.](assets/articles/you-are-prompting-gpt-5-5-wrong/cover.jpg)

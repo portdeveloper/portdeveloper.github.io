@@ -32,6 +32,7 @@ originally_published:
   platform: X
   url: "https://x.com/port_dev"
 devto_id: 5434806
+medium_url: "https://medium.com/@port_dev/how-to-find-ideas-worth-building-49f6bd0a796d"
 ---
 
 ![Bell curve meme: 'i solve my own problems' and 'if i have a problem, others have it as well' on the tails, 'i don't know what to build' in the middle](assets/articles/how-a-button-i-built-for-one-docs-site-ended-up-on-twenty/cover.png)

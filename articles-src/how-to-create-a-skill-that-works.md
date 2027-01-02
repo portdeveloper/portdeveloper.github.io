@@ -23,6 +23,7 @@ originally_published:
   platform: X
   url: "https://x.com/port_dev/status/2025988266525102525"
 devto_id: 3687666
+medium_url: "https://medium.com/@port_dev/so-how-to-create-a-skill-that-works-9c6fbce39d82"
 ---
 
 ![Cover image for so... how to create a skill that works?](assets/articles/how-to-create-a-skill-that-works/cover.jpg)

@@ -22,6 +22,7 @@ cover:
   alt: "Measured gas cost differences on Monad vs. Ethereum baseline for 1 MB memory allocation, MIP-3 scratchpad, and MIP-8 repeated warm page writes"
   og_alt: "Measured gas cost differences on Monad vs. Ethereum baseline"
 devto_id: 5434797
+medium_url: "https://medium.com/@port_dev/what-makes-monad-different-13322b995568"
 ---
 
 I keep getting the following question from people on every Blitz I do: "What makes Monad different?"  and I want to answer it in this article. 

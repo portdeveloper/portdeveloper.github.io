@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -77,38 +78,46 @@ def build_payload(front: dict, body_md: str, publish: bool) -> dict:
     tags = [normalize_tag(t) for t in raw_tags]
     tags = [t for t in tags if t][:4]
 
-    return {
-        "article": {
-            "title": front["title"],
-            "body_markdown": prepare_body(body_md),
-            "published": publish,
-            "main_image": cover_url,
-            "canonical_url": canonical,
-            "description": front["description"],
-            "tags": tags,
-        }
+    article = {
+        "title": front["title"],
+        "body_markdown": prepare_body(body_md),
+        "published": publish,
+        "canonical_url": canonical,
+        "description": front["description"],
+        "tags": tags,
     }
+    # Dev.to rejects .svg URLs for main_image (HTTP 422)
+    if cover_url and not cover_url.lower().endswith(".svg"):
+        article["main_image"] = cover_url
+
+    return {"article": article}
 
 
 def call_devto(method: str, url: str, payload: dict, api_key: str) -> dict:
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "api-key": api_key,
-            "Accept": "application/vnd.forem.api-v1+json",
-            "User-Agent": "portdeveloper-site-publisher/1.0",
-        },
-        method=method,
-    )
-    try:
-        with urllib.request.urlopen(req) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", errors="replace")
-        print(f"HTTP {e.code} from Dev.to: {body}", file=sys.stderr)
-        sys.exit(1)
+    for attempt in range(3):
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "api-key": api_key,
+                "Accept": "application/vnd.forem.api-v1+json",
+                "User-Agent": "portdeveloper-site-publisher/1.0",
+            },
+            method=method,
+        )
+        try:
+            with urllib.request.urlopen(req) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", errors="replace")
+            if e.code == 429 and attempt < 2:
+                print("  HTTP 429 from Dev.to; waiting 35s before retry...", file=sys.stderr)
+                time.sleep(35)
+                continue
+            print(f"HTTP {e.code} from Dev.to: {body}", file=sys.stderr)
+            sys.exit(1)
+    sys.exit(1)
 
 
 def insert_devto_id(md_path: Path, devto_id: int) -> None:

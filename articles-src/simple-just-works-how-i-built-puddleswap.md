@@ -24,6 +24,7 @@ originally_published:
   platform: X
   url: "https://x.com/port_dev"
 devto_id: 3708879
+medium_url: "https://medium.com/@port_dev/simple-just-works-how-i-built-puddleswap-8c0b32c95e3b"
 ---
 
 ![Cover image for Simple just works: how i built puddleswap](assets/articles/simple-just-works-how-i-built-puddleswap/cover.svg)

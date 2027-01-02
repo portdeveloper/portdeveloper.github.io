@@ -25,6 +25,7 @@ cover:
   alt: "Cumulative public Monad Blitz events hosted on blitz.devnads.com from October 2025 through December 2026"
   og_alt: "Cumulative public Monad Blitz events hosted on blitz.devnads.com"
 devto_id: 5434696
+medium_url: "https://medium.com/@port_dev/how-blitz-devnads-com-works-cbd2d436c74a"
 ---
 
 ![Cumulative public Monad Blitz events hosted on blitz.devnads.com](assets/articles/how-blitz-devnads-com-works/cover.png "cumulative public Monad Blitz events hosted on blitz.devnads.com (plus private and domain-gated events, 76 total)")

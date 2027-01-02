@@ -23,6 +23,7 @@ originally_published:
   platform: X
   url: "https://x.com/port_dev/status/2024916757337571605"
 devto_id: 3687663
+medium_url: "https://medium.com/@port_dev/skills-dont-work-the-way-we-think-they-do-cadb52b03d53"
 ---
 
 ![Cover image for Skills don't work the way we think they do](assets/articles/skills-dont-work-the-way-we-think-they-do/cover.jpg)

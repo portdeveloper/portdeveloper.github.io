@@ -25,6 +25,7 @@ cover:
   alt: "79% of real AGENTS.md sections are dead weight or harmful across 276 isolated git worktree trials"
   og_alt: "most of your AGENTS.md is dead weight article cover"
 devto_id: 5434796
+medium_url: "https://medium.com/@port_dev/most-of-your-agents-md-is-dead-weight-d635bfec21a3"
 ---
 
 ![79% of real AGENTS.md sections are dead weight or harmful across 276 isolated git worktree trials](assets/articles/most-of-your-agents-md-is-dead-weight/cover.png)

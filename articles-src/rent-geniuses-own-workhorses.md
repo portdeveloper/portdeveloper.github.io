@@ -22,6 +22,7 @@ cover:
   alt: "rent geniuses, own workhorses"
   og_alt: "rent geniuses, own workhorses"
 devto_id: 5434804
+medium_url: "https://medium.com/@port_dev/rent-geniuses-own-workhorses-4c453c2f7c55"
 ---
 
 ![rent geniuses, own workhorses](assets/articles/rent-geniuses-own-workhorses/cover.png "the line from the talk that the whole thing hangs on")

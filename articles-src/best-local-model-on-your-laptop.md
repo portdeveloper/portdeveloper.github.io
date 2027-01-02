@@ -24,6 +24,7 @@ cover:
   alt: "bar chart: top open-weights models on LiveBench by score and by memory needed, with Qwen 3.6 27B highlighted as the only one that fits a 36 GB laptop"
   og_alt: "the open-model leaderboard vs a 36 GB laptop"
 devto_id: 5434803
+medium_url: "https://medium.com/@port_dev/the-best-local-model-to-run-on-your-laptop-for-0-dd84cb394eed"
 ---
 
 

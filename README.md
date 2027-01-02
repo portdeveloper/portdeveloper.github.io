@@ -22,18 +22,25 @@ Source of truth lives in `articles-src/<slug>.md` (YAML frontmatter + markdown b
 
 ### Cross-posting
 
-- **Medium** — paste the live `portdeveloper.github.io/articles/<slug>.html` URL into <https://medium.com/p/import>. Medium imports and sets `rel="canonical"` to the original automatically.
-- **Dev.to** — uses the same `.md`:
+- **Dev.to (automatic)** — pushing any new or edited `articles-src/<slug>.md` to `main` triggers `.github/workflows/crosspost-devto.yml`, which waits for GitHub Pages, runs `publish_devto.py --publish` using the `DEVTO_API_KEY` repo secret, and commits the returned `devto_id` back to frontmatter (`[skip ci]`).
+
+  You can also run it locally:
 
   ```
   export DEVTO_API_KEY=...          # https://dev.to/settings/extensions
   python3 publish_devto.py articles-src/<slug>.md          # creates a draft
-  python3 publish_devto.py articles-src/<slug>.md --publish  # publishes
+  python3 publish_devto.py articles-src/<slug>.md --publish  # publishes/updates
   ```
 
-  First run writes `devto_id` back into the frontmatter; subsequent runs update the same Dev.to post.
+  Dev.to tags must be alphanumeric. `publish_devto.py` normalizes `tags` automatically (`"Claude skills"` → `"claudeskills"`) and skips `.svg` cover images. Override with `devto_tags: [...]` in frontmatter if needed.
 
-  Dev.to tags must be alphanumeric. `publish_devto.py` normalizes `tags` automatically (`"Claude skills"` → `"claudeskills"`). Override with `devto_tags: [...]` in frontmatter if needed.
+- **Medium (on-demand)** — Medium deprecated its public write API, so `publish_medium.py` drives your signed-in Chrome window through `https://medium.com/p/import` (which sets `rel="canonical"` automatically) via `agent-desktop`:
+
+  ```
+  python3 publish_medium.py --dry-run                      # list articles missing on Medium
+  python3 publish_medium.py                                # import & publish all missing
+  python3 publish_medium.py articles-src/<slug>.md         # import & publish one article
+  ```
 
 ## Local preview
 
