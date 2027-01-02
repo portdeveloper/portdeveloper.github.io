@@ -45,7 +45,7 @@ Each trial runs in a detached `git worktree` with existing `AGENTS.md`, `CLAUDE.
 
 I almost published bogus numbers on `mcp-typescript-sdk` before catching a bug in my own harness. If you symlink `node_modules` into a worktree, single-package repos work fine, but in a `pnpm` monorepo the relative `workspace:*` links resolve back into the main checkout instead of the worktree. Once every worktree ran its own offline `pnpm install`, the `mcp-typescript-sdk` baseline jumped from 2/5 to 4/5 on both agents. Good reminder to check your own eval setup before dunking on someone else's docs 😭.
 
-![Real AGENTS.md impact on token usage across 5 OSS repos for Claude Code versus OpenAI Codex](assets/articles/most-of-your-agents-md-is-dead-weight/chart-ab-tokens.svg "token delta against a zero-instruction baseline across 25 real December 2026 bug-fix PRs")
+![Real AGENTS.md impact on token usage across 5 OSS repos for Claude Code versus OpenAI Codex](assets/articles/most-of-your-agents-md-is-dead-weight/chart-ab-tokens.png "token delta against a zero-instruction baseline across 25 real December 2026 bug-fix PRs")
 
 Across all 25 PRs per agent, Claude Code went from 23/25 on baseline to 22/25 with the repo's instruction file (-4.0pp) and got slower on 4 of the 5 repos. Codex stayed at 20/25 either way, while its token usage swung from -52.8% on Zod to +150.5% on Better Auth.
 
@@ -61,7 +61,7 @@ An A/B run tells you whether the whole file helped or hurt, which still leaves y
 
 I ran leave-one-out ablation on Codex across all 4 multi-section `AGENTS.md` files, 33 real `##` sections and 80 worktree trials total.
 
-![Leave-One-Out ablation verdicts across 33 real H2 sections in 4 OSS repositories](assets/articles/most-of-your-agents-md-is-dead-weight/chart-ablation-verdicts.svg "only 7 of 33 real sections helped; the other 26 were dead weight or harmful")
+![Leave-One-Out ablation verdicts across 33 real H2 sections in 4 OSS repositories](assets/articles/most-of-your-agents-md-is-dead-weight/chart-ablation-verdicts.png "only 7 of 33 real sections helped; the other 26 were dead weight or harmful")
 
 Only 7 of the 33 sections helped (1 essential, 6 helpful). The other 26 were dead weight (22) or harmful (4):
 

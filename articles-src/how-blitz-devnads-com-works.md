@@ -21,13 +21,13 @@ keywords:
   - Neon Postgres
   - Drizzle ORM
 cover:
-  src: "assets/articles/how-blitz-devnads-com-works/cover.svg"
-  alt: "Architecture diagram of blitz.devnads.com showing 76 events, 1,391 builders, 2,072 projects, and 59,295 tokens flowing through Next.js and Neon Postgres to faucet-send.ts, a SKIP LOCKED blast queue, Mux and Luma webhooks, and Mojo HTTP federation"
-  og_alt: "How blitz.devnads.com works architecture cover"
+  src: "assets/articles/how-blitz-devnads-com-works/cover.png"
+  alt: "Cumulative public Monad Blitz events hosted on blitz.devnads.com from October 2025 through December 2026"
+  og_alt: "Cumulative public Monad Blitz events hosted on blitz.devnads.com"
 devto_id: 5434696
 ---
 
-![Architecture diagram of blitz.devnads.com](assets/articles/how-blitz-devnads-com-works/cover.svg "76 events across 40+ cities running on one Next.js and Neon Postgres codebase")
+![Cumulative public Monad Blitz events hosted on blitz.devnads.com](assets/articles/how-blitz-devnads-com-works/cover.png "cumulative public Monad Blitz events hosted on blitz.devnads.com (plus private and domain-gated events, 76 total)")
 
 [blitz.devnads.com](https://blitz.devnads.com/) is the web app used to run Monad Blitz hackathons. It started in August 2025 as a small testnet faucet (line 2 of `package.json` still says `"name": "sso-faucet"`) so people sitting in a hackathon room could sign in and claim testnet tokens instead of pasting wallet addresses into Telegram.
 

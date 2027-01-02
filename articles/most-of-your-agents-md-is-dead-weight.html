@@ -15,8 +15,8 @@
   <meta property="og:url" content="https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://portdeveloper.github.io/assets/articles/most-of-your-agents-md-is-dead-weight/cover.png">
-  <meta property="og:image:width" content="2560">
-  <meta property="og:image:height" content="1280">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="810">
   <meta property="og:image:alt" content="most of your AGENTS.md is dead weight article cover">
   <meta property="article:author" content="https://portdeveloper.github.io/">
   <meta property="article:section" content="Claude skills">
@@ -137,7 +137,7 @@
       <p class="article-meta">December 30, 2026</p>
 
       <figure>
-        <img src="../assets/articles/most-of-your-agents-md-is-dead-weight/cover.png" width="2560" height="1280" decoding="async" fetchpriority="high" alt="79% of real AGENTS.md sections are dead weight or harmful across 276 isolated git worktree trials">
+        <img src="../assets/articles/most-of-your-agents-md-is-dead-weight/cover.png" width="1440" height="810" decoding="async" fetchpriority="high" alt="79% of real AGENTS.md sections are dead weight or harmful across 276 isolated git worktree trials">
       </figure>
 
       <p>Back in February I wrote two posts about agent skills. One was my notes on the SkillBench paper, and the second was the loop I use to write skill files: let the model fail, take notes on the failure, patch the gap, then re-run to verify.</p>
@@ -159,7 +159,7 @@
       <p>I almost published bogus numbers on <code>mcp-typescript-sdk</code> before catching a bug in my own harness. If you symlink <code>node_modules</code> into a worktree, single-package repos work fine, but in a <code>pnpm</code> monorepo the relative <code>workspace:*</code> links resolve back into the main checkout instead of the worktree. Once every worktree ran its own offline <code>pnpm install</code>, the <code>mcp-typescript-sdk</code> baseline jumped from 2/5 to 4/5 on both agents. Good reminder to check your own eval setup before dunking on someone else&rsquo;s docs 😭.</p>
 
       <figure>
-        <img src="../assets/articles/most-of-your-agents-md-is-dead-weight/chart-ab-tokens.svg" width="1080" height="540" loading="lazy" decoding="async" alt="Real AGENTS.md impact on token usage across 5 OSS repos for Claude Code versus OpenAI Codex">
+        <img src="../assets/articles/most-of-your-agents-md-is-dead-weight/chart-ab-tokens.png" width="1530" height="864" loading="lazy" decoding="async" alt="Real AGENTS.md impact on token usage across 5 OSS repos for Claude Code versus OpenAI Codex">
         <figcaption>token delta against a zero-instruction baseline across 25 real December 2026 bug-fix PRs</figcaption>
       </figure>
 
@@ -181,7 +181,7 @@
       <p>I ran leave-one-out ablation on Codex across all 4 multi-section <code>AGENTS.md</code> files, 33 real <code>##</code> sections and 80 worktree trials total.</p>
 
       <figure>
-        <img src="../assets/articles/most-of-your-agents-md-is-dead-weight/chart-ablation-verdicts.svg" width="1080" height="510" loading="lazy" decoding="async" alt="Leave-One-Out ablation verdicts across 33 real H2 sections in 4 OSS repositories">
+        <img src="../assets/articles/most-of-your-agents-md-is-dead-weight/chart-ablation-verdicts.png" width="1530" height="810" loading="lazy" decoding="async" alt="Leave-One-Out ablation verdicts across 33 real H2 sections in 4 OSS repositories">
         <figcaption>only 7 of 33 real sections helped; the other 26 were dead weight or harmful</figcaption>
       </figure>
 
